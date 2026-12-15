@@ -85,6 +85,20 @@ describe('TrackWise REST API Integration Tests', () => {
     assert.equal(invalidUrl.data.success, false);
   });
 
+  it('POST /api/applications returns 400 for an invalid status', async () => {
+    const { status, data } = await request('/api/applications', {
+      method: 'POST',
+      body: JSON.stringify({
+        company: 'Acme Corp',
+        role: 'Backend Intern',
+        status: 'Pending',
+      }),
+    });
+
+    assert.equal(status, 400);
+    assert.equal(data.success, false);
+  });
+
   it('POST /api/applications creates a valid application and returns 201', async () => {
     const deadline = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
     const { status, data } = await request('/api/applications', {
